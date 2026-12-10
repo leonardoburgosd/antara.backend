@@ -88,7 +88,7 @@ pero las rutas registradas con una letra de unidad no serán accesibles.
 ## 🌐 Acceso remoto con Tailscale
 
 El compose incluye un nodo Tailscale opcional que publica el panel dentro de tu
-tailnet por HTTPS, sin abrir puertos en el router. La clave se configura en `.env`:
+tailnet (sin abrir puertos en el router). La clave se configura en `.env`:
 
 ```bash
 TAILSCALE_AUTHKEY=tskey-auth-xxxxxxxxxxxx
@@ -101,8 +101,12 @@ Genera la clave en <https://login.tailscale.com/admin/settings/keys> (marcá
 ```bash
 # Una vez configurada la clave
 docker compose --profile tailscale up -d
-docker compose logs -f tailscale   # muestra la URL https://<hostname>.<tailnet>.ts.net
+docker compose logs -f tailscale   # muestra la URL publicada del panel
 ```
+
+La URL publicada depende de `TAILSCALE_SERVE_MODE` (ver tabla más abajo). Con
+el modo por defecto (`http`) es `http://<hostname>.<tu-tailnet>.ts.net`;
+**no** uses `https://` salvo que tengas el modo `https` configurado.
 
 El entrypoint (`tailscale/entrypoint.sh`) arranca el nodo y, cuando la sesión está
 activa, publica el servicio `web` (Nginx) con `tailscale serve` usando el nombre
